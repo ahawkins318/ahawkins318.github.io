@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 
 API_URL = "https://rest.bandsintown.com/artists/id_{artist_id}/events/"
-OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "..", "schedule.ics")
+OUTPUT_PATH = os.path.join(os.path.dirname(__file__), "..", "rockinfools.ics")
 
 
 def fetch_events(artist_id: str, api_key: str) -> list[dict]:

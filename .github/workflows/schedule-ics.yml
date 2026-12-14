@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate schedule.ics from Bandsintown
+      - name: Generate rockinfools.ics from Bandsintown
         env:
           BANDSINTOWN_API_KEY: ${{ secrets.BANDSINTOWN_API_KEY }}
           BANDSINTOWN_ARTIST_ID: "7204242"
@@ -22,12 +22,12 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          if [ -z "$(git status --porcelain -- schedule.ics)" ]; then
-            echo "No changes to schedule.ics"
+          if [ -z "$(git status --porcelain -- rockinfools.ics)" ]; then
+            echo "No changes to rockinfools.ics"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add schedule.ics
-          git commit -m "Update schedule.ics from Bandsintown"
+          git add rockinfools.ics
+          git commit -m "Update rockinfools.ics from Bandsintown"
           git push
